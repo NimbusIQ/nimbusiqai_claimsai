@@ -1,0 +1,8 @@
+{
+  "name": "Nimbus IQ | AI-Native Insurance Infrastructure",
+  "description": "Enterprise platform for roofing insurance compliance and automated claim negotiation. Built on Google Vertex AI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
