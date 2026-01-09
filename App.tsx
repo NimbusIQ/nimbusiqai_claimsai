@@ -18,8 +18,9 @@ import PitchDeck from './components/PitchDeck';
 import LoginPortal from './components/LoginPortal';
 import AppPortal from './components/AppPortal';
 import ReviewerResources from './components/ReviewerResources';
+import SovereignWorkbench from './components/SovereignWorkbench';
 
-type View = 'home' | 'privacy' | 'terms' | 'registry' | 'mvp' | 'pitch' | 'login' | 'app' | 'resources';
+type View = 'home' | 'privacy' | 'terms' | 'registry' | 'mvp' | 'pitch' | 'login' | 'app' | 'resources' | 'workbench';
 
 const App: React.FC = () => {
   const [isTourOpen, setIsTourOpen] = useState(false);
@@ -46,11 +47,13 @@ const App: React.FC = () => {
       case 'pitch':
         return <PitchDeck />;
       case 'login':
-        return <LoginPortal onLogin={() => setCurrentView('app')} />;
+        return <LoginPortal onLogin={() => setCurrentView('workbench')} />;
       case 'app':
         return <AppPortal />;
       case 'resources':
         return <ReviewerResources />;
+      case 'workbench':
+        return <SovereignWorkbench />;
       default:
         return (
           <>
@@ -76,7 +79,7 @@ const App: React.FC = () => {
     }
   };
 
-  const showFooter = !['login', 'app'].includes(currentView);
+  const showFooter = !['login', 'app', 'workbench'].includes(currentView);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -86,7 +89,7 @@ const App: React.FC = () => {
         {renderContent()}
       </main>
 
-      {currentView !== 'mvp' && currentView !== 'pitch' && currentView !== 'app' && <LiveAgentChat />}
+      {currentView !== 'mvp' && currentView !== 'pitch' && currentView !== 'app' && currentView !== 'workbench' && <LiveAgentChat />}
 
       {showFooter && (
         <Footer setView={setCurrentView} />

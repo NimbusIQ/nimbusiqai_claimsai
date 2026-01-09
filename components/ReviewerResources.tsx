@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Copy, CheckCircle2, MessageSquare, Video, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Copy, CheckCircle2, Video, Zap, Terminal, Cpu } from 'lucide-react';
 
 const ReviewerResources: React.FC = () => {
   const [copied, setCopied] = useState<string | null>(null);
@@ -11,109 +11,98 @@ const ReviewerResources: React.FC = () => {
     setTimeout(() => setCopied(null), 2000);
   };
 
-  const loomScript = `Hi, I’m Dustin Moore, Founder of Nimbus IQ AI.
+  const loomScript = `[SCENE: OPEN ON SOVEREIGN WORKBENCH]
+"Hi, I’m Dustin Moore, Founder & AI Architect at Nimbus IQ. 
 
-Today I’m demonstrating our Sovereign Audit infrastructure deployed on Google Cloud Run and Vertex AI.
+Today I’m demonstrating our Sovereign Audit Infrastructure deployed on Google Cloud Run. Nimbus IQ is built to solve the $10B insurance leakage gap through deterministic agentic reasoning.
 
-Roofing enterprises lose 20%+ of claim value due to manual auditing errors. Nimbus IQ replaces manual consultants with multimodal Gemini agents.
+[ACTION: SWITCH TO MVP DASHBOARD]
+What you’re seeing here isn't a simple wrapper; it's a production-grade orchestration layer. Notice the 'Reasoning Feed' on the right. 
 
-1. First, we ingest raw Xactimate XML and field imagery via our Sovereign Terminal.
-2. Our agent performs a real-time audit against the 2024 International Residential Code (IRC) using our McKinney vector dataset.
-3. As you see here, the agent identifies missing code-required line items and generates a supplemental justification packet.
+1. **The Ingest**: We process raw Xactimate XML and CompanyCam imagery via our GCP-hosted API layer.
+2. **The Abstraction**: Our architecture is model-agnostic. While we primarily leverage Gemini 3 Pro on Vertex AI for multimodal reasoning, our API handles the conversion of insurance logic into standardized JSON outputs.
+3. **The Negotiation Agent**: As the audit runs, the agent cross-references McKinney 2024 Building Codes. It identifies deficiencies—like missing eave starters—and generates a supplemental justification packet citing IRC R905.2.8.5.
 
-This isn’t just a chatbot—it’s a deterministic "Life System" for insurance compliance. Our architecture ensures PII isolation and sovereign data sovereignty on GCP.
+[ACTION: SHOW SIDEBAR HUD - AI2PHONES]
+Finally, our 'Life System' handles the operational loop. Our AI2Phones module is being designed to automate carrier status checks using Vertex TTS, closing the loop from audit to settlement.
 
-Thank you for reviewing the Nimbus IQ platform.`;
-
-  const emailDraft = `Subject: Nimbus IQ | Vertex AI Infrastructure Partner Build v5.2
-
-Hello Google Vertex AI Review Team,
-
-I am submitting Nimbus IQ (Build v5.2) for architectural review. Nimbus IQ is an AI-native infrastructure platform for the roofing insurance sector, built exclusively on Google Cloud Run and Vertex AI.
-
-Project Architecture Proof Points:
-1. Intelligence: Gemini 2.5 Pro (Multimodal) for document/imagery analysis.
-2. Grounding: Proprietary RAG kernels (McKinney IRC Building Codes).
-3. Security: Sovereign PII Masking and Data Isolation protocols.
-4. Scale: Serverless Cloud Run orchestration for horizontal agent fleets.
-
-Walkthrough Video: [LINK_TO_LOOM_DEMO]
-Live Platform: https://nimbusiq.ai
-
-Dustin Moore
-Founder & Full Stack AI Architect
-Nimbus IQ AI, LLC`;
+We are ready to scale within the Google for Startups ecosystem. Thank you for your review."`;
 
   return (
-    <div className="pt-32 pb-24 px-6 max-w-5xl mx-auto font-sans">
-      <div className="mb-12 border-b border-white/10 pb-8 flex justify-between items-end">
+    <main className="pt-32 pb-24 px-6 max-w-5xl mx-auto font-sans" role="main" aria-labelledby="reviewer-title">
+      <div className="mb-12 border-b border-white/10 pb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
-          <h1 className="text-4xl font-bold font-industrial uppercase tracking-tight mb-2 text-white">Reviewer Resources</h1>
-          <p className="text-slate-500 text-sm">Strategic assets for Google Cloud & Investor Approvals.</p>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-black text-emerald-400 uppercase tracking-widest">
-          <ShieldCheck size={14} />
-          Architecture Lock: V5.2
+          <div className="flex items-center gap-3 mb-2">
+            <Zap className="text-orange-500" size={24} aria-hidden="true" />
+            <span className="text-[10px] font-black text-orange-500 uppercase tracking-[0.3em]">Reviewer Hub</span>
+          </div>
+          <h1 id="reviewer-title" className="text-4xl font-bold font-industrial uppercase tracking-tight text-white">Strategic Artifacts</h1>
+          <p className="text-slate-500 text-sm mt-2">Prepared assets for Google Cloud for Startups & Partner Review.</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {/* Loom Script */}
-        <div className="bg-slate-900 border border-white/10 rounded-[2.5rem] p-10 flex flex-col">
-          <div className="flex items-center justify-between mb-8">
+        <section className="bg-slate-900 border border-white/10 rounded-[2.5rem] p-10 flex flex-col relative overflow-hidden group">
+          <div className="flex items-center justify-between mb-8 relative z-10">
             <h3 className="text-xl font-bold text-white flex items-center gap-3 uppercase font-industrial tracking-tight">
-              <Video className="text-orange-500" size={24} /> Loom Demo Script
+              <Video className="text-orange-500" size={24} aria-hidden="true" /> Loom Demo Script
             </h3>
             <button 
+              type="button"
               onClick={() => copyToClipboard(loomScript, 'loom')}
-              className="text-slate-500 hover:text-orange-400 transition-colors"
+              className="p-3 rounded-xl bg-white/5 hover:bg-orange-500 text-slate-400 hover:text-white transition-all outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              aria-label="Copy Loom script"
             >
               {copied === 'loom' ? <CheckCircle2 className="text-emerald-500" size={20} /> : <Copy size={20} />}
             </button>
           </div>
-          <div className="bg-black/40 rounded-3xl p-8 border border-white/5 font-light text-slate-400 text-sm leading-relaxed flex-grow whitespace-pre-wrap italic">
+          <div className="bg-black/40 rounded-3xl p-8 border border-white/5 font-light text-slate-400 text-sm leading-relaxed whitespace-pre-wrap italic flex-grow relative z-10">
             {loomScript}
           </div>
-        </div>
+        </section>
 
-        {/* Email Draft */}
-        <div className="bg-slate-900 border border-white/10 rounded-[2.5rem] p-10 flex flex-col">
-          <div className="flex items-center justify-between mb-8">
-            <h3 className="text-xl font-bold text-white flex items-center gap-3 uppercase font-industrial tracking-tight">
-              <MessageSquare className="text-blue-500" size={24} /> Reviewer Email
+        <section className="space-y-8">
+          <div className="bg-slate-900/60 border border-white/5 rounded-[2.5rem] p-10">
+            <h3 className="text-xl font-bold text-white mb-6 uppercase font-industrial tracking-tight flex items-center gap-3">
+              <Cpu className="text-blue-500" size={24} aria-hidden="true" /> Architecture Pillars
             </h3>
-            <button 
-              onClick={() => copyToClipboard(emailDraft, 'email')}
-              className="text-slate-500 hover:text-blue-400 transition-colors"
-            >
-              {copied === 'email' ? <CheckCircle2 className="text-emerald-500" size={20} /> : <Copy size={20} />}
-            </button>
-          </div>
-          <div className="bg-black/40 rounded-3xl p-8 border border-white/5 font-mono text-xs text-blue-400/80 leading-relaxed flex-grow whitespace-pre-wrap">
-            {emailDraft}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-12 bg-indigo-950/20 border border-indigo-500/20 rounded-[2.5rem] p-10">
-        <h3 className="text-xl font-bold text-white mb-4 uppercase font-industrial tracking-tight">Presentation Checklist</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            "Demonstrate Xactimate XML Ingest",
-            "Show Live Tool Call Reasoning",
-            "Reference McKinney IRC Vector DB",
-            "Explain Cloud Run Scaling",
-            "Highlight PII Masking Gateway",
-            "Confirm Non-Training Data Policy"
-          ].map((item, i) => (
-            <div key={i} className="flex items-center gap-3 text-slate-400 text-xs">
-              <div className="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.6)]" />
-              {item}
+            <div className="space-y-6">
+              <div className="flex gap-4">
+                <div className="w-1 h-12 bg-orange-500 rounded-full shrink-0" />
+                <div>
+                  <h4 className="text-xs font-black text-white uppercase tracking-widest mb-1">Vertex AI Orchestration</h4>
+                  <p className="text-[11px] text-slate-500 leading-relaxed font-light">Custom agentic flow built on Gemini 3 Pro with multimodal image/XML grounding.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <div className="w-1 h-12 bg-blue-500 rounded-full shrink-0" />
+                <div>
+                  <h4 className="text-xs font-black text-white uppercase tracking-widest mb-1">API-First Logic</h4>
+                  <p className="text-[11px] text-slate-500 leading-relaxed font-light">Model-agnostic backend designed for enterprise insurance software interoperability.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <div className="w-1 h-12 bg-emerald-500 rounded-full shrink-0" />
+                <div>
+                  <h4 className="text-xs font-black text-white uppercase tracking-widest mb-1">Sovereign Data</h4>
+                  <p className="text-[11px] text-slate-500 leading-relaxed font-light">Private multi-tenant architecture with automated PII masking on GCP.</p>
+                </div>
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
+
+          <div className="bg-indigo-950/20 border border-indigo-500/20 rounded-[2.5rem] p-8">
+             <div className="flex items-center gap-3 mb-4">
+               <Terminal className="text-indigo-400" size={20} aria-hidden="true" />
+               <span className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Reviewer Pro-Tip</span>
+             </div>
+             <p className="text-xs text-slate-400 font-light leading-relaxed">
+               Highlight the <strong>'Reasoning Feed'</strong> in your Loom as a differentiator from standard chatbot wrappers. It proves the reality of the agentic process.
+             </p>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
 
