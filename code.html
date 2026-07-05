@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NimbusIQ | Architectural Intelligence Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#74777d",
+                        "on-secondary-fixed-variant": "#38485a",
+                        "secondary-container": "#d2e4fb",
+                        "surface-dim": "#ccdbf3",
+                        "on-primary-fixed-variant": "#004b73",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0d1c2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#3498db",
+                        "tertiary-container": "#003115",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "primary-fixed": "#cce5ff",
+                        "on-secondary-fixed": "#0b1d2d",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#00210c",
+                        "surface-tint": "#006397",
+                        "secondary": "#4f6073",
+                        "background": "#f8f9ff",
+                        "on-background": "#0d1c2e",
+                        "surface-variant": "#d5e3fc",
+                        "surface-container": "#e6eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-container": "#556679",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#4ae183",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001d31",
+                        "secondary-fixed-dim": "#b7c8de",
+                        "tertiary": "#001a08",
+                        "primary": "#001728",
+                        "inverse-surface": "#233144",
+                        "primary-fixed-dim": "#92ccff",
+                        "primary-container": "#002c47",
+                        "surface-container-highest": "#d5e3fc",
+                        "outline-variant": "#c4c6cd",
+                        "on-tertiary-container": "#00a656",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed": "#d2e4fb",
+                        "inverse-primary": "#92ccff",
+                        "tertiary-fixed": "#6bfe9c",
+                        "inverse-on-surface": "#eaf1ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-glow {
+            background: linear-gradient(135deg, #001728 0%, #3498db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c6cd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center px-8 py-4 w-full sticky top-0 z-50 bg-[#f8f9ff]/80 backdrop-blur-md shadow-[0_16px_32px_-12px_rgba(13,28,46,0.06)]">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-black tracking-tighter text-[#001728]">NimbusIQ</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#3498db] font-bold border-b-2 border-[#3498db] pb-1 font-manrope tracking-tight transition-colors duration-300" href="#">Dashboard</a>
+<a class="text-[#38485a] font-medium hover:text-[#3498db] transition-colors duration-300 font-manrope tracking-tight" href="#">Claims</a>
+<a class="text-[#38485a] font-medium hover:text-[#3498db] transition-colors duration-300 font-manrope tracking-tight" href="#">Marketing</a>
+<a class="text-[#38485a] font-medium hover:text-[#3498db] transition-colors duration-300 font-manrope tracking-tight" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-on-primary-container"></span>
+</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors text-3xl">account_circle</span>
+</div>
+</nav>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col pt-24 pb-8 z-40 bg-[#eff4ff]">
+<div class="px-6 mb-8">
+<h2 class="font-inter text-sm uppercase tracking-widest font-bold text-on-secondary-fixed-variant">AI AGENTS</h2>
+<p class="text-[10px] text-on-surface-variant tracking-[0.2em] mt-1">Intelligence Suite</p>
+</div>
+<nav class="flex-grow space-y-1">
+<div class="flex items-center gap-4 py-3 px-6 bg-white text-[#001728] border-l-4 border-[#3498db] group cursor-pointer">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-inter text-sm uppercase tracking-widest font-bold">ROOF-AI</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-6 text-[#38485a] opacity-70 hover:bg-[#d5e3fc] hover:translate-x-1 duration-200 transition-all cursor-pointer">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-inter text-sm uppercase tracking-widest font-bold">Nancye</span>
+</div>
+<div class="flex items-center gap-4 py-3 px-6 text-[#38485a] opacity-70 hover:bg-[#d5e3fc] hover:translate-x-1 duration-200 transition-all cursor-pointer">
+<span class="material-symbols-outlined">cyclone</span>
+<span class="font-inter text-sm uppercase tracking-widest font-bold">StormGuard AI</span>
+</div>
+</nav>
+<button class="mx-6 mt-8 py-3 bg-primary text-on-primary font-bold text-xs uppercase tracking-widest rounded-sm hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Interaction
+            </button>
+<div class="mt-auto px-6 space-y-4 pt-8 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-[#38485a] opacity-70 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined">help</span>
+<span class="font-inter text-sm uppercase tracking-widest font-bold">Support</span>
+</div>
+<div class="flex items-center gap-4 text-[#38485a] opacity-70 hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-sm uppercase tracking-widest font-bold">Account</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 p-8">
+<header class="mb-12">
+<h1 class="font-headline text-5xl font-extrabold tracking-tighter text-on-surface mb-2">Operational Command</h1>
+<p class="text-on-secondary-fixed-variant font-medium">NimbusIQ / Intelligence / Dashboard / McKinney_TX</p>
+</header>
+<!-- Overview Summary: Asymmetric Grid -->
+<section class="grid grid-cols-12 gap-6 mb-12">
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 shadow-[0_16px_32px_-12px_rgba(13,28,46,0.06)] border-l-4 border-surface-tint">
+<p class="text-label-sm uppercase tracking-[0.1em] text-on-surface-variant font-bold mb-4">Total RCV Pending</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-headline font-black text-primary tracking-tight">$4.28M</span>
+<span class="text-on-tertiary-container font-bold mb-1 flex items-center"><span class="material-symbols-outlined text-sm">arrow_upward</span>12%</span>
+</div>
+<div class="mt-6 w-full h-1 bg-surface-container-low overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-on-primary-container w-[72%]"></div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low p-8 border-l-4 border-on-tertiary-fixed-variant">
+<p class="text-label-sm uppercase tracking-[0.1em] text-on-surface-variant font-bold mb-4">Supplements Approved</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-headline font-black text-primary tracking-tight">142</span>
+<span class="text-on-surface-variant font-medium mb-1">/ 180 total</span>
+</div>
+<p class="mt-4 text-sm text-on-secondary-fixed-variant">Average uplift: +18.4% per claim.</p>
+</div>
+<div class="col-span-12 lg:col-span-4 relative group overflow-hidden bg-primary p-8 rounded-none">
+<div class="relative z-10">
+<p class="text-label-sm uppercase tracking-[0.1em] text-on-primary/60 font-bold mb-4">Active Storm Alerts</p>
+<div class="flex items-center gap-4">
+<span class="text-4xl font-headline font-black text-on-primary tracking-tight">03</span>
+<div class="h-10 w-[2px] bg-on-primary/20"></div>
+<span class="text-tertiary-fixed-dim font-bold flex items-center gap-1">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                CRITICAL
+                            </span>
+</div>
+<p class="mt-4 text-sm text-on-primary/80">75% hail probability in Collin County.</p>
+</div>
+<div class="absolute top-0 right-0 p-4 opacity-10 scale-150 rotate-12">
+<span class="material-symbols-outlined text-9xl">thunderstorm</span>
+</div>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Active Claims Grid: High-Density Table -->
+<div class="col-span-12 xl:col-span-8 bg-surface-container-lowest p-8 shadow-[0_16px_32px_-12px_rgba(13,28,46,0.06)]">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline text-2xl font-bold tracking-tight">Active Claims Integrity</h3>
+<div class="flex gap-4">
+<button class="text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Export CSV</button>
+<button class="text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Filter Results</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-secondary-fixed-variant font-label text-[10px] uppercase tracking-widest border-b border-outline-variant/10">
+<th class="pb-4 font-bold">Insured</th>
+<th class="pb-4 font-bold">Address</th>
+<th class="pb-4 font-bold">Status</th>
+<th class="pb-4 font-bold text-right">RCV</th>
+<th class="pb-4 font-bold text-right">Deadline</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-5 font-semibold text-primary">Jonathan Miller</td>
+<td class="py-5 text-sm text-on-secondary-fixed-variant">1204 Oak Ridge, McKinney</td>
+<td class="py-5">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">High Priority</span>
+</td>
+<td class="py-5 text-sm font-bold text-right tabular-nums">$42,580</td>
+<td class="py-5 text-xs text-right">
+<span class="text-error font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-xs">timer</span>
+                                            15 Days Left
+                                        </span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-5 font-semibold text-primary">Sarah Vance</td>
+<td class="py-5 text-sm text-on-secondary-fixed-variant">882 Willow Way, Allen</td>
+<td class="py-5">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Requires Review</span>
+</td>
+<td class="py-5 text-sm font-bold text-right tabular-nums">$28,150</td>
+<td class="py-5 text-xs text-on-secondary-fixed-variant text-right">45 Days Left</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-5 font-semibold text-primary">Robert Chen</td>
+<td class="py-5 text-sm text-on-secondary-fixed-variant">450 Cedar Dr, Plano</td>
+<td class="py-5">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">Approved</span>
+</td>
+<td class="py-5 text-sm font-bold text-right tabular-nums">$19,400</td>
+<td class="py-5 text-xs text-on-secondary-fixed-variant text-right">Completed</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-5 font-semibold text-primary">Elena Rodriguez</td>
+<td class="py-5 text-sm text-on-secondary-fixed-variant">15 Stoneleigh, McKinney</td>
+<td class="py-5">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 uppercase tracking-tighter">High Priority</span>
+</td>
+<td class="py-5 text-sm font-bold text-right tabular-nums">$55,200</td>
+<td class="py-5 text-xs text-right">
+<span class="text-error font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-xs">timer</span>
+                                            08 Days Left
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Side Panels -->
+<div class="col-span-12 xl:col-span-4 space-y-8">
+<!-- AI Agent Insights Panel -->
+<div class="bg-surface-container-highest p-8 relative overflow-hidden">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-primary-container rounded-sm">
+<span class="material-symbols-outlined text-on-primary-container">psychology</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary">ROOF-AI Insights</h4>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">System Confidence: 98.4%</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-l-4 border-on-primary-container mb-4">
+<p class="text-sm leading-relaxed text-on-surface">
+<strong class="text-primary">EagleView + Gemini</strong> confirms 10/12 pitch + 11 hail hits/sq → <span class="text-on-primary-container font-bold">+14% material delta</span> recommended for Claim <span class="underline decoration-on-primary-container/30">#4582</span>.
+                            </p>
+</div>
+<button class="w-full py-3 border border-on-primary-container/20 text-on-primary-container font-bold text-xs uppercase tracking-widest hover:bg-on-primary-container/5 transition-colors">Apply Delta to Estimate</button>
+</div>
+<!-- Storm Guard Tracker -->
+<div class="bg-surface-container-lowest p-8 shadow-[0_16px_32px_-12px_rgba(13,28,46,0.06)]">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-primary">Storm Guard Tracker</h4>
+<span class="material-symbols-outlined text-error animate-pulse">radar</span>
+</div>
+<div class="mb-6 rounded-sm overflow-hidden h-40 bg-surface-container-low relative group cursor-crosshair">
+<img class="w-full h-full object-cover grayscale opacity-60" data-alt="Stylized architectural map of North Dallas including McKinney and Allen with heat map overlays showing storm activity" data-location="McKinney, Texas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0n-Z4n2MKVHvSMX0xXfCYOhVHRcUXZl4WOhBTPM2cXp4J2P-vGUSaHR17dphBl6q8f1VxF7nMWIMexOl_kXcMaPa-FqfzRJyoyvOODolZAw2MwFvAeDHLX9U9IQP3KjRsXodo86k4SsrbXJ8318Bde5RoIjgcFX43FlmWGw_smgZz9UBJGrbBWY08ePfRs9fD-3rcg_x0j_iDyZRuIiRrQuHJ_AuNb8TMGtDbkPbmwoC2XW36fpeMf3fWGBJ0NdUTofSwmPkrvhxM"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-on-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 p-3 hover:bg-surface-container-low transition-all">
+<div class="w-1 h-8 bg-error"></div>
+<div>
+<p class="font-bold text-xs text-primary">McKinney North</p>
+<p class="text-[10px] text-on-surface-variant">1.5" Hail Detected • 350+ Potential Leads</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-3 hover:bg-surface-container-low transition-all">
+<div class="w-1 h-8 bg-on-tertiary-container"></div>
+<div>
+<p class="font-bold text-xs text-primary">Allen / Fairview</p>
+<p class="text-[10px] text-on-surface-variant">High Wind Warning • Monitoring Surface</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-3 hover:bg-surface-container-low transition-all opacity-50">
+<div class="w-1 h-8 bg-outline-variant"></div>
+<div>
+<p class="font-bold text-xs text-primary">Plano East</p>
+<p class="text-[10px] text-on-surface-variant">System Dissipated • Historical Logs Updated</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
